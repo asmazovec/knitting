@@ -295,7 +295,7 @@ const times=n=>`${n} ${plural(n,'раз','раза','раз')}`;
 function adjText(from,to){
  const D=to-from;
  if(!D)return 'Все петли лицевые.';
- if(D<0){const d=-D,a=Math.floor(from/d)-2;if(a<0)return `Все петли лицевые, равномерно убавив ${d} п. провязыванием 2 вместе`;const rest=from-d*(a+2);return `*${a?a+' лиц., ':''}2 вместе* — ${times(d)}${rest?`, ${rest} лиц.`:''}: равномерно убавлено ${d} п.`}
+ if(D<0){const d=-D,a=Math.floor(from/d)-2;if(a<0)return `Все петли лицевые, равномерно убавив ${d} п. провязыванием 2 вместе с наклоном вправо`;const rest=from-d*(a+2);return `*${a?a+' лиц., ':''}2 вместе с наклоном вправо* — ${times(d)}${rest?`, ${rest} лиц.`:''}: равномерно убавлено ${d} п.`}
  const a=Math.floor(from/D),rest=from-a*D;return `*${a} лиц., прибавка из протяжки скрещённая* — ${times(D)}${rest?`, ${rest} лиц.`:''}: равномерно прибавлено ${D} п.`;
 }
 
@@ -362,7 +362,7 @@ function calc(){
   ln('Ряды 1–2','Все петли лицевые.',2,St,['garter']),
   ln('Ряд 3, лицевая сторона',`${adjText(St,Ne)}`,1,Ne,['k',Ne<St?'k2tog':'m1'])],
   chart:{rows:[{codes:a2.codes.map(c=>c===M?X:c===R?K:c),rs:1,n:'1–2',li:0},{codes:a2.codes,rs:1,n:'3',li:1}],box:a2.box,note:`${a2.note} ${gNote}`}};
- const join='В первом круге перейти на спицы 3 мм и замкнуть работу в круг: первая петля круга провязывается сразу за последней петлёй шарфа; маркер начала круга. ';
+ const join='В первом круге перейти на спицы 2,75–3 мм и замкнуть работу в круг: первая петля круга провязывается сразу за последней петлёй шарфа; маркер начала круга. ';
  const sl2=[];
  if(incN){
   if(B)sl2.push(ribG(1,B,Ne,join,['round','ribtw']));
