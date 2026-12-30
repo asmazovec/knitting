@@ -275,7 +275,7 @@ const ROWS=[
  {rs:0,codes:Array(12).fill(P),t:'все петли и накиды изнаночные'}
 ];
 const W=12,EDGE=3;
-const NEED=['co','round','ribtw','ktbl','k','p','m1','yo','k2tog','ssk','s2kp','borib','weave','block'];
+const NEED=['co','round','ribtw','ktbl','k','p','garter','m1','yo','k2tog','ssk','s2kp','borib','weave','block'];
 const DEF={pos:0,wrist:16,elbow:25,slen:27,scarfLen:150,scarfW:30,rsg:36,rrg:44,lsg:22,lrg:30,meters:400};
 const FIELDS=['wrist','elbow','slen','scarfLen','scarfW','rsg','rrg','lsg','lrg','meters'];
 let S={...DEF};
@@ -320,9 +320,9 @@ function calc(){
   if(B)sl1.push(ln(`Круги ${range(A+every*incN+1,Rr)}`,rib+' Петли не закрывать.',B,Ne,['ribtw']));
  }
  const t1=[ln('Ряд 1, изнаночная сторона',`Перейти на спицы 4 мм, развернуть работу; далее поворотными рядами. ${adjText(Ne,St)}`,1,St,['k',St<Ne?'k2tog':'m1']),
-  ln('Ряды 2–3','Все петли лицевые.',2,St,['k'])];
- const sc=[{grp:1,title:`Раппорт узора: 4 ряда, повторить ${times(V)}`,times:V,lines:ROWS.map((x,h)=>ln(`Ряд ${h+1}, ${x.rs?'лицевой':'изнаночный'}`,x.rs?`${EDGE} лиц., *${x.t}* — ${times(reps)}, 1 лиц., ${EDGE} лиц.`:`${EDGE} лиц., ${St-2*EDGE} изн. (${x.t}), ${EDGE} лиц.`,1,St,x.rs?['yo','k2tog','ssk','s2kp']:['p'],{h}))}];
- const t2=[ln('Ряды 1–2','Все петли лицевые.',2,St,['k']),ln('Ряд 3, лицевая сторона',`${adjText(St,Ne)}`,1,Ne,['k',Ne<St?'k2tog':'m1'])];
+  ln('Ряды 2–3','Все петли лицевые.',2,St,['garter'])];
+ const sc=[{grp:1,title:`Раппорт узора: 4 ряда, повторить ${times(V)}`,times:V,lines:ROWS.map((x,h)=>ln(`Ряд ${h+1}, ${x.rs?'лицевой':'изнаночный'}`,x.rs?`${EDGE} лиц., *${x.t}* — ${times(reps)}, 1 лиц., ${EDGE} лиц.`:`${EDGE} лиц., ${St-2*EDGE} изн. (${x.t}), ${EDGE} лиц.`,1,St,x.rs?['yo','k2tog','ssk','s2kp','garter']:['p','garter'],{h}))}];
+ const t2=[ln('Ряды 1–2','Все петли лицевые.',2,St,['garter']),ln('Ряд 3, лицевая сторона',`${adjText(St,Ne)}`,1,Ne,['k',Ne<St?'k2tog':'m1'])];
  const join='Перейти на спицы 3 мм, замкнуть работу в круг: первая петля круга провязывается сразу за последней петлёй шарфа. Маркер начала круга. ';
  const sl2=[];
  if(incN){
@@ -447,8 +447,8 @@ function renderCheck(){
   return `<tr><td>${i+1}, ${x.rs?'лицевой':'изнаночный'}</td><td class="n">${yo}</td><td class="n">${dec}</td><td class="n">${cons} → ${x.codes.length}</td><td class="${ok?'':'warn'}">${ok?'сходится':'не сходится'}</td></tr>`}).join('');
 }
 
-// Урок, нужный этому листу, когда у приёма их несколько: накиды в шарфе — в поворотных рядах.
-const LESSON={yo:'Поворотными рядами'};
+// Урок, нужный этому листу, когда у приёма их несколько: накиды и платочная вязка в шарфе — поворотными рядами.
+const LESSON={yo:'Поворотными рядами',garter:'Поворотными рядами'};
 function renderTech(){
  const TT=window.TECH;
  if(!TT||!Array.isArray(TT.list)){$('techsrc').textContent='Файл приёмов не загрузился.';return}
