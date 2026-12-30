@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шарф с рукавами</title>
+<meta name="claude:search" content="Рабочий лист для вязания спицами шарфа с рукавами: рукава витой резинкой 1×1 от кисти до локтя, ажурный шарф узором ячеистый шеврон, перекрещивается на спине. Чертёж с мерками, расчёт петель и пряжи, схема узора в клеточку, поблочная инструкция, где раппорт записан один раз, а повторы считает счётчик. Приёмы со ссылками на видеоуроки. Строгий чёрно-белый лист с красным и синим.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121314);--ink:light-dark(#141414,#ececec);--mute:light-dark(#5c5c5c,#a8a8a8);
+--rule:light-dark(#d4d4d4,#3a3b3d);--soft:light-dark(#f3f3f3,#1c1d1f);
+--red:light-dark(#c8102e,#ff5a6e);--blue:light-dark(#1f5fbf,#6ea4ff);
+--redbg:light-dark(#f8dfe3,#3a1a20);--bluebg:light-dark(#dfe8f7,#1b2840);
+--fig:light-dark(#e6e6e6,#2a2b2d);--figl:light-dark(#9a9a9a,#666);--arm:light-dark(#c4c4c4,#4a4b4d);
+--cur:light-dark(#e3ecfa,#1a2a44);--done:light-dark(#8a8a8a,#7a7a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:700}
+h1{font-size:clamp(32px,4.6vw,46px)}
+h2{font-size:clamp(22px,2.8vw,28px);margin-bottom:12px}
+h3{font-size:17px;font-weight:600}
+p{margin:0 0 10px}
+a{color:var(--blue)}
+.band{padding-block:clamp(24px,3.4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:1px solid var(--rule)}
+.wrap{max-width:1100px;margin:0 auto}
+header.band{border-top:0;border-bottom:4px solid var(--ink)}
+.spec{font-size:17px;max-width:70ch;margin:10px 0 0}
+.nav{display:flex;gap:0 18px;flex-wrap:wrap;margin-top:12px;font-weight:600}
+.nav a{min-height:44px;display:inline-flex;align-items:center;color:var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+@media(max-width:780px){.cols{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;max-width:100%;height:auto}
+svg text{font-family:"IBM Plex Sans",system-ui,sans-serif}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n,th.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute)}
+ol.plain{margin:0 0 10px;padding-left:1.3em}
+ol.plain li{margin-bottom:6px}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+label{display:block;font-weight:600;font-size:14px}
+label small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+input{font:inherit;font-size:16px;width:100%;margin-top:4px;min-height:44px;padding:8px 10px;border-radius:4px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+button{font:inherit;font-weight:600;cursor:pointer;min-height:44px;border-radius:4px;padding:8px 16px;border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.warn{color:var(--red);font-weight:600}
+.blk{border-top:2px solid var(--ink);padding:16px 0 22px}
+.bh{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between}
+.bh .pr{font-weight:600;font-variant-numeric:tabular-nums;color:var(--mute)}
+.blk.now .bh .pr{color:var(--blue)}
+.blk.now .bh h3{color:var(--blue)}
+.blk.ok .bh h3::after{content:" ✓"}
+.meta{color:var(--mute);font-size:15px;margin:4px 0 10px}
+.chart{overflow-x:auto;margin:6px 0 10px}
+/* Схемы читаются справа налево: широкая схема открывается с правого края. */
+.grp .chart{direction:rtl}
+.grp .chart svg{direction:ltr}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--rule)}
+.lnb{display:grid;grid-template-columns:1.4em minmax(7em,auto) minmax(0,1fr) auto;gap:2px 12px;align-items:start;width:100%;min-height:44px;text-align:start;padding:10px 10px 10px 6px;border:0;border-left:5px solid transparent;border-radius:0;background:none;color:inherit;font-weight:400}
+.lnb:hover{background:var(--soft)}
+.lnb:focus-visible{outline-offset:-3px}
+.lnb .mk{font-weight:700;text-align:center}
+.lnb .lb{font-weight:600}
+.lnb .tx{grid-column:3;grid-row:1}
+.lnb .c{grid-column:4;grid-row:1;text-align:end;white-space:nowrap;font-weight:700}
+.lnb .tq{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.ln.ok .lnb{color:var(--done)}
+.ln.cur{background:var(--cur);box-shadow:inset 0 0 0 2px var(--blue)}
+.ln.cur .lnb{border-left-color:var(--blue)}
+.ln.cur .lnb:hover{background:none}
+.ln.cur .mk,.ln.cur .c{color:var(--blue)}
+.lnb .c small{display:block;font-size:.8em;font-weight:600}
+.ctr{display:flex;align-items:center;gap:6px;padding:6px 10px}
+.ctr button,.gc button{width:44px;padding:0;font-size:22px;line-height:1}
+.cv{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:6.5em;text-align:center}
+@media(max-width:560px){.ln{grid-template-columns:minmax(0,1fr)}.lnb{grid-template-columns:1.4em minmax(0,1fr) auto}.lnb .tx{grid-column:2/-1;grid-row:2}.lnb .c{grid-column:3}.ctr{justify-content:flex-end;padding-top:0}}
+.grp{border-left:3px solid var(--red);margin:8px 0;padding-left:10px}
+.grp>.gh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:6px 0}
+.gt{font-weight:600}
+.gc{display:flex;align-items:center;gap:8px}
+.gv{font-size:22px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gs{font-weight:600;color:var(--mute)}
+.crow{cursor:pointer;outline:none}
+.crow:focus-visible{stroke:var(--blue);stroke-width:3}
+.chart:has(.crow){padding-bottom:4px}
+#techsrc a{display:inline-flex;align-items:center;min-height:44px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tech{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.tech .sy{width:44px;height:44px;border:1px solid var(--rule)}
+.tech p{margin:4px 0}
+.tech .ls{display:flex;flex-wrap:wrap;gap:0 18px}
+.tech .ls a{min-height:44px;display:inline-flex;align-items:center}
+.tech .st{font-size:13px;color:var(--mute)}
+.bar{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:2px solid var(--ink);padding:10px max(5vw,16px) max(10px,env(safe-area-inset-bottom,0px))}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.bar .where{flex:1 1 260px;font-size:15px;line-height:1.35}
+.bar .where b{display:block;font-size:16px}
+.bar .btns{display:flex;gap:8px;flex:1 1 260px}
+.bar .btns button{flex:1 1 0}
+#go{background:var(--ink);color:var(--bg)}
+.meter{height:4px;background:var(--rule);margin-top:8px;width:100%}
+.meter i{display:block;height:100%;background:var(--blue)}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <h1>Шарф с рукавами</h1>
+  <p class="spec">Изделие без швов: рукав по кругу от кисти к локтю витой резинкой 1×1, шарф поворотными рядами узором «ячеистый шеврон», второй рукав по кругу от локтя к кисти. Шарф проходит от локтя к противоположному плечу, спереди — под шеей, на спине образует перекрест.</p>
+  <p class="spec" id="sum"></p>
+  <nav class="nav" aria-label="Разделы">
+   <a href="#plan">Чертёж</a><a href="#size">Расчёт</a><a href="#work">Работа</a><a href="#rib">Резинка</a><a href="#check">Проверка раппорта</a><a href="#tech">Приёмы</a>
+  </nav>
+ </div>
+</header>
+
+<section class="band" id="plan">
+ <div class="wrap">
+  <h2>Чертёж</h2>
+  <div class="cols">
+   <div>
+    <svg viewBox="0 0 420 170" role="img" aria-label="Чертёж изделия в разложенном виде: рукав, шарф, рукав">
+     <g stroke-width="1.5">
+      <path d="M14 66 L104 48 L104 122 L14 104 Z" fill="var(--bluebg)" stroke="var(--blue)"/>
+      <path d="M316 48 L406 66 L406 104 L316 122 Z" fill="var(--bluebg)" stroke="var(--blue)"/>
+      <path d="M104 44 L196 44 L190 58 L202 72 L196 126 L104 126 Z" fill="var(--redbg)" stroke="var(--red)"/>
+      <path d="M222 44 L316 44 L316 126 L222 126 L228 112 L216 98 Z" fill="var(--redbg)" stroke="var(--red)"/>
+     </g>
+     <g stroke="var(--ink)" stroke-width="1" fill="none">
+      <path d="M14 32 L104 32 M14 27 L14 37 M104 27 L104 37"/>
+      <path d="M104 18 L316 18 M104 13 L104 23 M316 13 L316 23"/>
+      <path d="M328 44 L328 126 M323 44 L333 44 M323 126 L333 126"/>
+      <path d="M14 108 L14 116 M104 130 L104 136"/>
+     </g>
+     <g font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">
+      <text x="59" y="27">C</text><text x="210" y="13">D</text><text x="344" y="90">E</text>
+      <text x="14" y="132">A</text><text x="104" y="152">B</text>
+     </g>
+     <g font-size="13" fill="var(--mute)" text-anchor="middle">
+      <text x="59" y="168">рукав 1</text><text x="210" y="168">шарф</text><text x="361" y="168">рукав 2</text>
+     </g>
+    </svg>
+    <table id="dims" style="margin-top:8px"></table>
+   </div>
+   <div>
+    <svg viewBox="0 0 240 236" role="img" aria-label="Схема посадки, вид сзади: полотно идёт от каждого локтя к противоположному плечу и перекрещивается на спине">
+     <g fill="var(--fig)" stroke="var(--figl)" stroke-width="1">
+      <circle cx="120" cy="22" r="16"/>
+      <path d="M62 58 Q120 44 178 58 L170 220 L70 220 Z"/>
+     </g>
+     <g stroke="var(--arm)" stroke-width="18" stroke-linecap="round" fill="none">
+      <path d="M62 62 L44 140 L38 206"/><path d="M178 62 L196 140 L202 206"/>
+     </g>
+     <g stroke="var(--blue)" stroke-width="20" fill="none"><path d="M44 140 L38 204"/><path d="M196 140 L202 204"/></g>
+     <g stroke="var(--red)" stroke-width="16" fill="none"><path d="M46 138 L172 56"/><path d="M194 138 L68 56"/></g>
+     <g font-size="13" fill="var(--ink)"><text x="4" y="232">рукав 1</text><text x="236" y="232" text-anchor="end">рукав 2</text></g>
+    </svg>
+    <p class="note">Вид сзади. Порядок надевания: рукав 1 — на левую руку; шарф за спину и через правое плечо вперёд; спереди под шеей к левому плечу и за спину; рукав 2 — на правую руку. На спине полотно ложится перекрестом.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="size">
+ <div class="wrap">
+  <h2>Расчёт</h2>
+  <div class="cols">
+   <div>
+    <div class="fields">
+     <label for="wrist">A. Обхват кисти, см<input id="wrist" type="number" min="10" max="30" step="0.5" inputmode="decimal"></label>
+     <label for="elbow">B. Обхват у локтя, см<small>чуть ниже сгиба</small><input id="elbow" type="number" min="14" max="45" step="0.5" inputmode="decimal"></label>
+     <label for="slen">C. Длина рукава, см<small>от кисти до локтя</small><input id="slen" type="number" min="10" max="45" step="0.5" inputmode="decimal"></label>
+     <label for="scarfLen">D. Длина шарфа, см<small>от локтя до локтя</small><input id="scarfLen" type="number" min="60" max="260" step="1" inputmode="decimal"></label>
+     <label for="scarfW">E. Ширина шарфа, см<input id="scarfW" type="number" min="12" max="70" step="1" inputmode="decimal"></label>
+    </div>
+    <div class="fields">
+     <label for="rsg">Резинка, петель в 10 см<small>витая 1×1, без растяжения</small><input id="rsg" type="number" min="16" max="60" step="1" inputmode="decimal"></label>
+     <label for="rrg">Резинка, кругов в 10 см<input id="rrg" type="number" min="16" max="70" step="1" inputmode="decimal"></label>
+     <label for="lsg">Ажур, петель в 10 см<small>после влажной обработки</small><input id="lsg" type="number" min="10" max="40" step="1" inputmode="decimal"></label>
+     <label for="lrg">Ажур, рядов в 10 см<input id="lrg" type="number" min="12" max="50" step="1" inputmode="decimal"></label>
+     <label for="meters">Пряжа, м в 100 г<input id="meters" type="number" min="80" max="1200" step="10" inputmode="decimal"></label>
+    </div>
+    <p class="note">Мерка D: лентой от левого локтя по спине к правому плечу, спереди под ключицами к левому плечу и по спине к правому локтю. Плотность ажура — по образцу после влажной обработки, резинки — по нерастянутому образцу. Изменение мерок пересчитывает инструкцию; отмеченный прогресс сохраняется по номеру шага.</p>
+   </div>
+   <div>
+    <table id="out"></table>
+    <p class="note" id="warn"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="work">
+ <div class="wrap">
+  <h2>Работа</h2>
+  <p class="note">Каждая строка нажимается. Нажатие на текущую строку (▶, рамка, «сейчас») отмечает её выполненной и делает текущей следующую; нажатие на любую другую строку делает текущей её. Выполненные строки отмечены ✓. Каждый раппорт дан схемой в клетках и текстом по строкам; ряд схемы тоже нажимается и делает текущей свою строку. Номер повтора меняется кнопками «−» и «+» в заголовке раппорта, круги и ряды в строках-счётчиках — кнопками рядом со счётчиком.</p>
+  <div id="blocks"></div>
+ </div>
+</section>
+
+<section class="band" id="rib">
+ <div class="wrap">
+  <h2>Резинка рукавов</h2>
+  <div class="cols">
+   <div>
+    <p><b>Выбор: витая резинка 1×1 на спицах 2,75–3 мм, на 1 мм тоньше спиц шарфа; шерсть с полиамидом, допустимо 3–5% эластана.</b></p>
+    <ol class="plain">
+     <li>Скрещённая лицевая петля заперта перекрутом ножек: при растяжении нить не перетекает в соседние петли, после снятия нагрузки полотно возвращается к исходной ширине.</li>
+     <li>Тонкие спицы дают плотное полотно с короткими протяжками; провисать нечему.</li>
+     <li>Шерстяное волокно извито и упруго, после стирки восстанавливает форму. Хлопок, вискоза, бамбук и лён упругости не имеют, рукав из них растягивается за день носки.</li>
+     <li>Полиамид повышает износостойкость на сгибе локтя, эластан добавляет упругий возврат. Акрил без шерсти от пара теряет упругость — не отпаривать.</li>
+    </ol>
+    <p>Резинка 2×2 тянется сильнее и на предплечье, где полотно постоянно растягивается, расходится быстрее. Готовое изделие сушить и хранить плашмя: на плечиках шарф вытягивает рукава.</p>
+   </div>
+   <div><div class="chart" id="ribchart"></div><p class="note">Витая резинка 1×1: раппорт 2 петли, все круги одинаковые.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="check">
+ <div class="wrap">
+  <h2>Проверка раппорта шеврона</h2>
+  <p>В каждом лицевом ряду у границы раппорта прибавляются 2 петли (накид, 1 лиц., накид), в центре убавляются 2 (3 вместе с центральной): полотно складывается в зигзаг. Между ними пары «накид + убавка» образуют сетку; в 3-м ряду пары сдвинуты на петлю относительно 1-го, отверстия встают в шахматном порядке — ячейки. Число накидов в ряду равно числу убавленных петель, ширина полотна постоянна.</p>
+  <div style="overflow-x:auto"><table id="chk"></table></div>
+ </div>
+</section>
+
+<section class="band" id="tech">
+ <div class="wrap">
+  <h2>Приёмы и обозначения</h2>
+  <p class="note" id="techsrc"></p>
+  <div id="techlist"></div>
+ </div>
+</section>
+
+<footer class="band note">
+ <div class="wrap">Отметки и мерки сохраняются в этом браузере. Плотность по умолчанию ориентировочная, для пряжи 400 м в 100 г; рабочие цифры — по своим образцам. Расход пряжи — оценка по числу петель.</div>
+</footer>
+
+<div class="bar" role="region" aria-label="Текущий шаг">
+ <div class="wrap">
+  <div class="where" id="where" aria-live="polite"></div>
+  <div class="btns">
+   <button type="button" id="back">← Назад</button>
+   <button type="button" id="go">Готово ✓</button>
+  </div>
+  <div class="meter"><i id="meter"></i></div>
+ </div>
+</div>
+
+<script src="techniques.js"></script>
+<script>
+{
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+const ICON={
+ k:'<line x1="50" y1="24" x2="50" y2="76"/>',
+ p:'<line x1="24" y1="50" x2="76" y2="50"/>',
+ ktbl:'<path d="M38 80 L60 38 Q66 18 50 18 Q34 18 40 38 L62 80" fill="none"/>',
+ yo:'<circle cx="50" cy="50" r="20" fill="none"/>',
+ k2tog:'<line x1="26" y1="78" x2="74" y2="22"/>',
+ ssk:'<line x1="26" y1="22" x2="74" y2="78"/>',
+ s2kp:'<polyline points="22,78 50,22 78,78" fill="none"/><line x1="50" y1="22" x2="50" y2="78"/>',
+ m1:'<polyline points="28,74 28,28 50,56 72,28 72,74"/>'
+};
+const K='k',P='p',O='yo',R='k2tog',L='ssk',C='s2kp',T='ktbl',M='m1',X='x';
+const TAKE={k:1,p:1,ktbl:1,yo:0,ssk:2,k2tog:2,s2kp:3};
+const ROWS=[
+ {rs:1,codes:[K,O,L,O,L,O,C,O,R,O,R,O],t:'1 лиц., накид, (2 вместе с наклоном влево, накид) ×2, 3 вместе с центральной, (накид, 2 вместе с наклоном вправо) ×2, накид'},
+ {rs:0,codes:Array(12).fill(P),t:'все петли и накиды изнаночные'},
+ {rs:1,codes:[K,O,K,K,O,L,C,R,O,K,K,O],t:'1 лиц., накид, 2 лиц., накид, 2 вместе с наклоном влево, 3 вместе с центральной, 2 вместе с наклоном вправо, накид, 2 лиц., накид'},
+ {rs:0,codes:Array(12).fill(P),t:'все петли и накиды изнаночные'}
+];
+const W=12,EDGE=3;
+const NEED=['co','round','ribtw','ktbl','k','p','garter','m1','yo','k2tog','ssk','s2kp','borib','weave','block'];
+const DEF={pos:0,wrist:16,elbow:25,slen:27,scarfLen:150,scarfW:30,rsg:36,rrg:44,lsg:22,lrg:30,meters:400};
+const FIELDS=['wrist','elbow','slen','scarfLen','scarfW','rsg','rrg','lsg','lrg','meters'];
+let S={...DEF};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fmt=x=>String(Math.round(x*10)/10).replace('.',',');
+const even=x=>Math.max(2,2*Math.round(x/2));
+const num=(f,min)=>Math.max(min,+S[f]||DEF[f]);
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
+const range=(a,b)=>a===b?`${a}`:`${a}–${b}`;
+const times=n=>`${n} ${plural(n,'раз','раза','раз')}`;
+
+function adjText(from,to){
+ const D=to-from;
+ if(!D)return 'Все петли лицевые.';
+ if(D<0){const d=-D,a=Math.floor(from/d)-2;if(a<0)return `Все петли лицевые, равномерно убавив ${d} п. провязыванием 2 вместе с наклоном вправо`;const rest=from-d*(a+2);return `*${a?a+' лиц., ':''}2 вместе с наклоном вправо* — ${times(d)}${rest?`, ${rest} лиц.`:''}: равномерно убавлено ${d} п.`}
+ const a=Math.floor(from/D),rest=from-a*D;return `*${a} лиц., прибавка из протяжки скрещённая* — ${times(D)}${rest?`, ${rest} лиц.`:''}: равномерно прибавлено ${D} п.`;
+}
+
+function calc(){
+ const rsg=num('rsg',10),rrg=num('rrg',10),lsg=num('lsg',6),lrg=num('lrg',6);
+ const Nw=Math.max(20,even(num('wrist',8)*.95*rsg/10));
+ let Ne=Math.max(Nw,even(num('elbow',8)*.95*rsg/10));
+ const Rr=Math.max(12,Math.round(num('slen',5)*rrg/10));
+ const s0=Math.round(4*rrg/10),s1=Math.round(2*rrg/10),avail=Math.max(1,Rr-s0-s1);
+ const pairs=(Ne-Nw)/2;let per=2,incN=pairs;
+ if(pairs>0&&avail/pairs<2){per=4;incN=Math.ceil(pairs/2);Ne=Nw+4*incN}
+ const every=incN?Math.max(1,Math.floor(avail/incN)):0;
+ const A=incN?s0:Rr,B=Rr-A-every*incN;
+ const reps=Math.max(2,Math.round((num('scarfW',5)*lsg/10-7)/W)),St=W*reps+1+2*EDGE;
+ const V=Math.max(1,Math.round((num('scarfLen',20)*lrg/10-6)/4)),Sr=6+4*V;
+ const ln=(lbl,t,n,st,tech,x)=>({lbl,t,n,st,tech,...x});
+ const rib='Витая резинка 1×1: *1 лиц. скрещённая, 1 изн.*.';
+ // Схемы раппортов. codes — клетки по столбцам справа налево: в кругах и лицевых рядах это порядок вязания,
+ // изнаночный ряд вяжется по той же строке слева направо.
+ // Строка схемы ссылается на строку текста раппорта (li); одинаковые круги — одна строка схемы с номерами «1–3».
+ const RIBC=[T,P,T,P];
+ const ribNote='Раппорт — 2 петли, в красной рамке; по кругу повторяется по всей окружности. Все круги одинаковые: на схеме один ряд.';
+ const ribG=(from,n,st,pre,tech)=>({grp:1,u:'круг',times:n,title:`Круги ${range(from,from+n-1)}: витая резинка 1×1, ${n} ${plural(n,'круг','круга','кругов')}`,
+  lines:[ln('Круг',(pre||'')+rib,1,st,tech||['ribtw','ktbl','p'])],chart:{rows:[{codes:RIBC,rs:1,n:'1',li:0}],box:{from:0,w:2},note:ribNote}});
+ // Окно у маркера начала круга: справа — первые 5 петель круга, слева — последние 5, между ними «…» — петли по рисунку.
+ const GAP='gap';
+ const incRow=[T,M,P,T,P,GAP,T,P,T,M,P],ribRow=incRow.map(c=>c===M?X:c);
+ const decRow=[T,L,X,P,T,GAP,P,T,R,X,P],decRib=decRow.map(c=>c===L||c===R?T:c);
+ const markNote=`Синие черты по краям — маркер начала круга: справа первые 5 петель круга, слева последние 5; «…» — остальные петли по рисунку. Серая клетка — петли нет.${per===4?' Так же — у второго маркера на середине круга.':''}`;
+ const grpTitle=`Скос: раппорт ${every} ${plural(every,'круг','круга','кругов')}, повторить ${times(incN)}`;
+ const sl1=[ln('Набор',`Набрать ${Nw} п., распределить для вязания по кругу, замкнуть в круг. Маркер начала круга — по внутренней стороне руки.`,1,Nw,['co','round']),
+  ribG(1,A,Nw,'',['ribtw','ktbl','p'])];
+ if(incN){
+  const g={grp:1,title:grpTitle,times:incN,lines:[],chart:{rows:[],marker:1,note:`${markNote} В прибавочном круге в серых клетках появляются новые петли; в следующих раппортах они вяжутся по рисунку.`}};
+  if(every>1){g.lines.push(ln(`Круги ${range(1,every-1)} раппорта`,rib,every-1,v=>Nw+per*v,['ribtw']));g.chart.rows.push({codes:ribRow,rs:1,n:range(1,every-1),li:0})}
+  g.lines.push(ln(`Круг ${every} раппорта`,`Прибавочный: 1 п. по рисунку, прибавка из протяжки скрещённая, по рисунку до 1 п. перед маркером, прибавка, 1 п.${per===4?' Так же прибавить у второго маркера на середине круга.':''} Новые петли вводить в резинку, сохраняя чередование 1×1.`,1,v=>Nw+per*(v+1),['m1','ktbl']));
+  g.chart.rows.push({codes:incRow,rs:1,n:String(every),li:g.lines.length-1});
+  sl1.push(g);
+  if(B)sl1.push(ribG(A+every*incN+1,B,Ne,'После последнего круга петли не закрывать. ',['ribtw']));
+ }
+ // Переход: раппорт по ширине в первом (или последнем) ряду, остальные ряды — платочная вязка.
+ function adjChart(from,to){
+  const D=to-from;
+  if(!D)return {codes:[K,K,K,K],box:null,note:''};
+  if(D<0){const d=-D,a=Math.max(0,Math.floor(from/d)-2),rest=from-d*(a+2);
+   return {codes:[...Array(a).fill(K),R,X],box:{from:0,w:a+2},note:`Раппорт по ширине — ${a+2} п. в красной рамке: повторить ${times(d)}${rest>0?`, затем ${rest} лиц`:''}.`}}
+  const a=Math.floor(from/D),rest=from-a*D;
+  return {codes:[...Array(a).fill(K),M],box:{from:0,w:a+1},note:`Раппорт по ширине — ${a} п. и прибавка, в красной рамке: повторить ${times(D)}${rest?`, затем ${rest} лиц`:''}.`};
+ }
+ const gNote='Ряды платочной вязки: все петли лицевые, схема показывает, как петли провязывают в данном ряду. Серая клетка — петли нет.';
+ const a1=adjChart(Ne,St),a2=adjChart(St,Ne);
+ // codes в схеме — по столбцам справа налево; изнаночный ряд 1 первого перехода вяжется слева направо, поэтому его порядок обратный.
+ const c1=[...a1.codes].reverse();
+ const t1={grp:1,u:'ряд',times:1,title:'Переход: 3 ряда платочной вязки',lines:[
+  ln('Ряд 1, изнаночная сторона',`Перейти на спицы 4 мм, развернуть работу; далее поворотными рядами. ${adjText(Ne,St)}`,1,St,['k',St<Ne?'k2tog':'m1']),
+  ln('Ряды 2–3','Все петли лицевые.',2,St,['garter'])],
+  chart:{rows:[{codes:c1,rs:0,n:'1',li:0},{codes:c1.map(c=>c===R?K:c),rs:1,n:'2–3',li:1}],box:a1.box,note:`${a1.note} ${gNote}`}};
+ const EK=[K,K,K];
+ const sc=[{grp:1,title:`Раппорт узора: 4 ряда, повторить ${times(V)}`,times:V,
+  lines:ROWS.map((x,h)=>ln(`Ряд ${h+1}, ${x.rs?'лицевой':'изнаночный'}`,x.rs?`${EDGE} лиц., *${x.t}* — ${times(reps)}, 1 лиц., ${EDGE} лиц.`:`${EDGE} лиц., ${St-2*EDGE} изн. (${x.t}), ${EDGE} лиц.`,1,St,x.rs?['yo','k2tog','ssk','s2kp','garter']:['p','garter'],{h})),
+  chart:{rows:ROWS.map((x,i)=>({codes:[...EK,...x.codes,x.rs?K:P,...EK],rs:x.rs,n:String(i+1),li:i})),box:{from:EDGE,w:W},nums:true,
+   note:`Раппорт — 12 петель и 4 ряда, в красной рамке. По краям — ${EDGE} кромочные петли платочной вязкой: во всех рядах лицевые. Лицевые ряды читаются справа налево, изнаночные — слева направо; схема показывает петли так, как их провязывают в данном ряду. Столбик между раппортом и левой кромкой — 1 лиц. (в изнаночных рядах изн.) после последнего раппорта.`}}];
+ const t2={grp:1,u:'ряд',times:1,title:'Переход: 3 ряда платочной вязки',lines:[
+  ln('Ряды 1–2','Все петли лицевые.',2,St,['garter']),
+  ln('Ряд 3, лицевая сторона',`${adjText(St,Ne)}`,1,Ne,['k',Ne<St?'k2tog':'m1'])],
+  chart:{rows:[{codes:a2.codes.map(c=>c===M?X:c===R?K:c),rs:1,n:'1–2',li:0},{codes:a2.codes,rs:1,n:'3',li:1}],box:a2.box,note:`${a2.note} ${gNote}`}};
+ const join='В первом круге перейти на спицы 2,75–3 мм и замкнуть работу в круг: первая петля круга провязывается сразу за последней петлёй шарфа; маркер начала круга. ';
+ const sl2=[];
+ if(incN){
+  if(B)sl2.push(ribG(1,B,Ne,join,['round','ribtw']));
+  const g={grp:1,title:grpTitle,times:incN,lines:[],chart:{rows:[],marker:1,note:`${markNote} Петля убавки в следующих кругах вяжется как лицевая скрещённая.`}};
+  g.lines.push(ln('Круг 1 раппорта',(B?'':join)+`Убавочный: 1 п. по рисунку, 2 вместе с наклоном влево, по рисунку до 3 п. перед маркером, 2 вместе с наклоном вправо, 1 п.${per===4?' Так же убавить у второго маркера.':''} Убавки провязывать так, чтобы чередование 1×1 не сбивалось.`,1,v=>Ne-per*(v+1),['ssk','k2tog']));
+  g.chart.rows.push({codes:decRow,rs:1,n:'1',li:0});
+  if(every>1){g.lines.push(ln(`Круги ${range(2,every)} раппорта`,rib,every-1,v=>Ne-per*(v+1),['ribtw']));g.chart.rows.push({codes:decRib,rs:1,n:range(2,every),li:1})}
+  sl2.push(g);
+  sl2.push(ribG(B+every*incN+1,A,Nw,'',['ribtw']));
+ }else sl2.push(ribG(1,Rr,Nw,join,['round','ribtw']));
+ const fin=[ln('Закрытие',`Закрыть ${Nw} п. по рисунку резинки: скрещённую — скрещённой, изнаночную — изнаночной. Край должен свободно проходить через кисть.`,1,0,['borib']),
+  ln('Концы нитей','Заправить концы по изнаночной стороне: в рукавах — вдоль столбиков резинки; в шарфе — вдоль платочных рядов перехода на протяжении двух рядов. Если новый моток присоединён посреди шарфа — в начале ряда, конец вести вверх по кромке, повторяя ход петель.',1,0,['weave']),
+  ln('Влажная обработка','Замочить в чуть тёплой воде, отжать без выкручивания. Шарф расправить и приколоть, вытягивая зигзаг до размеров чертежа; рукава сушить плашмя, без растяжения и булавок.',1,0,['block'])];
+ const blocks=[
+  {id:'s1',title:'Рукав 1',unit:'кругов',u:'круг',meta:`По кругу от кисти к локтю, спицы 2,75–3 мм. ${Nw} → ${Ne} п.`,items:sl1},
+  {id:'t1',title:'Переход к шарфу',unit:'рядов',u:'ряд',meta:`Поворотными рядами, спицы 4 мм, платочная вязка. ${Ne} → ${St} п.`,items:[t1]},
+  {id:'sc',title:'Шарф: ячеистый шеврон',unit:'рядов',u:'ряд',meta:`Поворотными рядами, спицы 4 мм. ${St} п. = ${EDGE} кромочные + ${reps} × 12 + 1 + ${EDGE} кромочные. Кромочные петли во всех рядах лицевые.`,items:sc},
+  {id:'t2',title:'Переход ко второму рукаву',unit:'рядов',u:'ряд',meta:`Поворотными рядами, платочная вязка. ${St} → ${Ne} п.`,items:[t2]},
+  {id:'s2',title:'Рукав 2',unit:'кругов',u:'круг',meta:`По кругу от локтя к кисти, спицы 2,75–3 мм. ${Ne} → ${Nw} п.`,items:sl2},
+  {id:'fin',title:'Закрытие и отделка',unit:'шагов',u:'шаг',meta:'',items:fin}];
+ const steps=[],byId={},byG={};
+ blocks.forEach(b=>{b.items=b.items.filter(it=>it.grp?it.times>0:it.n>0);b.first=steps.length;let li=0,gi=0;b.items.forEach(it=>{
+  it.first=steps.length;
+  if(it.grp){it.key=`${b.id}-g${gi++}`;byG[it.key]=it;let off=0;it.lines.forEach(l=>{l.off=off;off+=l.n;l.uid=`${b.id}-${li++}`;l.g=it;l.b=b;byId[l.uid]=l});it.len=off;
+   for(let v=0;v<it.times;v++)it.lines.forEach(l=>{for(let k=0;k<l.n;k++)steps.push({b,l,k,g:it,v})})}
+  else{it.uid=`${b.id}-${li++}`;it.b=b;byId[it.uid]=it;for(let k=0;k<it.n;k++)steps.push({b,l:it,k})}
+  it.last=steps.length-1});b.last=steps.length-1});
+ let sleeveSts=0,m=Nw;for(let r=1;r<=Rr;r++){if(incN&&r>A&&r<=A+every*incN&&(r-A)%every===0)m+=per;sleeveSts+=m}
+ const meters=(2*sleeveSts*3.4*10/rsg+St*Sr*3.0*10/lsg)/100*1.1;
+ const grams=Math.ceil(meters/num('meters',20)*100/10)*10;
+ return {Nw,Ne,Rr,per,incN,every,A,B,reps,St,V,Sr,blocks,steps,byId,byG,meters:Math.ceil(meters/10)*10,grams,
+  scarfCm:Sr/lrg*10,scarfWcm:St/lsg*10,wristCm:Nw/rsg*10,elbowCm:Ne/rsg*10,sleeveCm:Rr/rrg*10};
+}
+
+function sym(code,x,y,s,col){
+ return `<g transform="translate(${x} ${y}) scale(${s/100})" stroke="${col}" stroke-width="${code==='k'||code==='ktbl'||code==='m1'?6:8}" stroke-linecap="round" stroke-linejoin="round" fill="${code==='yo'||code==='m1'?'none':col}">${ICON[code]}</g>`;
+}
+// ch.rows[0] — нижний ряд схемы; ряды кругов и лицевые подписаны справа, изнаночные слева.
+// stat — состояние рядов ('cur', 'ok', ''): с ним ряды нажимаются и клетки крупнее.
+function grid(ch,label,stat){
+ const click=!!stat,s=click?44:30,rows=ch.rows,cols=rows[0].codes.length;
+ const labs=rows.map((x,r)=>(stat&&stat[r]==='ok'?'✓ ':'')+x.n),lwOf=t=>t.length*9+14;
+ const lw=Math.max(24,...rows.map((x,r)=>x.rs?0:lwOf(labs[r]))),rw=Math.max(24,...rows.map((x,r)=>x.rs?lwOf(labs[r]):0));
+ const bh=ch.nums?22:6,w=cols*s+lw+rw,h=rows.length*s+bh;
+ let o='',hit='';
+ rows.forEach((x,r)=>{
+  const y=(rows.length-1-r)*s,st=stat?stat[r]:'',on=st==='cur',col=on?'var(--blue)':st==='ok'?'var(--done)':'var(--ink)';
+  o+=`<rect x="${lw}" y="${y}" width="${cols*s}" height="${s}" fill="${on?'var(--cur)':x.rs?'var(--bg)':'var(--soft)'}"/>`;
+  x.codes.forEach((c,i)=>{const cx=lw+(cols-1-i)*s;
+   if(c==='gap'){o+=`<text x="${cx+s/2}" y="${y+s/2+6}" font-size="18" text-anchor="middle" fill="var(--mute)">…</text>`;return}
+   o+=c==='x'?`<rect x="${cx}" y="${y}" width="${s}" height="${s}" fill="var(--fig)" stroke="var(--rule)"/>`:`<rect x="${cx}" y="${y}" width="${s}" height="${s}" fill="none" stroke="var(--rule)"/>`+sym(c,cx,y,s,col)});
+  const fc=on?'var(--blue)':st==='ok'?'var(--done)':'var(--ink)';
+  o+=x.rs?`<text x="${lw+cols*s+6}" y="${y+s/2+5}" font-size="14" font-weight="700" fill="${fc}">${labs[r]}</text>`:`<text x="${lw-6}" y="${y+s/2+5}" font-size="14" text-anchor="end" font-weight="700" fill="${fc}">${labs[r]}</text>`;
+  if(click)hit+=`<rect class="crow" data-crow="1" data-line="${x.uid}" x="0" y="${y}" width="${w}" height="${s}" fill="transparent" role="button" tabindex="0" aria-label="Ряд схемы ${x.n}${st==='ok'?', выполнен':''}: сделать текущим"${on?' aria-current="true"':''}/>`;
+ });
+ const b=ch.box;
+ if(b&&ch.nums)for(let i=0;i<b.w;i++)o+=`<text x="${lw+(cols-1-b.from-i)*s+s/2}" y="${rows.length*s+16}" font-size="12" text-anchor="middle" fill="var(--mute)">${i+1}</text>`;
+ if(b)o+=`<rect x="${lw+(cols-b.from-b.w)*s+1}" y="1" width="${b.w*s-2}" height="${rows.length*s-2}" fill="none" stroke="var(--red)" stroke-width="2.5" pointer-events="none"/>`;
+ if(ch.marker)[lw,lw+cols*s].forEach(mx=>o+=`<line x1="${mx}" y1="0" x2="${mx}" y2="${rows.length*s}" stroke="var(--blue)" stroke-width="5" pointer-events="none"/>`);
+ return `<svg viewBox="0 0 ${w} ${h}" style="${click?`width:${w}px;max-width:none`:`width:100%;max-width:${w}px`}" role="${click?'group':'img'}" aria-label="${label}">${o}${hit}</svg>`;
+}
+const ribGrid=()=>grid({rows:[{codes:[T,P,T,P,T,P,T,P],rs:1,n:'1'}],box:{from:0,w:2}},'Схема витой резинки 1×1');
+
+const techName=id=>{const t=window.TECH?.list?.find(x=>x.id===id);return t?t.name:id};
+const techLinks=ids=>ids&&ids.length?`<span class="tq">Приёмы: ${ids.map(id=>esc(techName(id))).join(', ')}</span>`:'';
+// Состояние строки раппорта: текущая, выполнена (в текущем повторе или весь раппорт пройден) или впереди.
+const lineState=(l,cur,pos)=>cur&&cur.l===l?'cur':pos>(l.g||l).last||(!!l.g&&!!cur&&cur.g===l.g&&l.off<cur.l.off)?'ok':'';
+const gUnit=g=>g.u||'раппорт';
+
+function lineHTML(l,cur,pos){
+ const g=l.g,ls=lineState(l,cur,pos),isCur=ls==='cur',done=ls==='ok',u=l.b.u;
+ const st=typeof l.st==='function'?(isCur?`${l.st(cur.v)} п.`:''):l.st?`${l.st} п.`:'';
+ const mk=isCur?'▶':done?'✓':'';
+ // В текущей строке раппорта — номер повтора: заголовок со счётчиком на телефоне уходит за край экрана.
+ const right=isCur?(g&&g.times>1?`сейчас<small>${gUnit(g)} ${cur.v+1} из ${g.times}</small>`:'сейчас'):done?'':l.n>1?`× ${l.n}`:'';
+ const state=isCur?'<span class="vh">текущая строка, </span>':done?'<span class="vh">выполнено, </span>':'';
+ const ctr=isCur&&l.n>1?`<div class="ctr"><button type="button" data-cnt="-" data-line="${l.uid}" aria-label="На ${u} назад"${cur.k===0?' disabled':''}>−</button><span class="cv">${u} ${cur.k+1} из ${l.n}</span><button type="button" data-cnt="+" data-line="${l.uid}" aria-label="Отметить ${u}">+</button></div>`:'';
+ return `<div class="ln${isCur?' cur':done?' ok':''}"><button type="button" class="lnb" data-line="${l.uid}"${isCur?' aria-current="step"':''}><span class="mk" aria-hidden="true">${mk}</span><span class="lb">${state}${esc(l.lbl)}</span><span class="c">${right}</span><span class="tx">${esc(l.t)}${st?` <b>${st}</b>`:''}${techLinks(l.tech)}</span></button>${ctr}</div>`;
+}
+
+function chartHTML(g,cur,pos){
+ if(!g.chart)return '';
+ const ch={...g.chart,rows:g.chart.rows.map(r=>({...r,uid:g.lines[r.li].uid}))};
+ const stat=ch.rows.map(r=>lineState(g.lines[r.li],cur,pos));
+ return `<div class="chart">${grid(ch,`Схема: ${g.title}. Ряды нажимаются`,stat)}</div>${ch.note?`<p class="note">${esc(ch.note)} Нажатие на ряд схемы делает его текущим.</p>`:''}`;
+}
+
+function renderBlocks(c){
+ const pos=S.pos,cur=c.steps[pos];
+ $('blocks').innerHTML=c.blocks.map(b=>{
+  const total=b.last-b.first+1,done=Math.min(total,Math.max(0,pos-b.first)),now=!!cur&&cur.b===b;
+  const status=done===total?'готово':now?`сейчас, ${done} из ${total}`:'впереди';
+  const items=b.items.map(it=>{
+   if(!it.grp)return lineHTML(it,cur,pos);
+   const gc=!!cur&&cur.g===it,gd=pos>it.last,u=gUnit(it);
+   const head=it.times>1&&gc?`<span class="gc"><button type="button" data-rep="-" data-g="${it.key}" aria-label="${u==='круг'?'Предыдущий круг':'Предыдущий раппорт'}"${cur.v===0?' disabled':''}>−</button><span class="gv" aria-live="polite">${u} ${cur.v+1} из ${it.times}</span><button type="button" data-rep="+" data-g="${it.key}" aria-label="${u==='круг'?'Следующий круг':'Следующий раппорт'}"${cur.v>=it.times-1?' disabled':''}>+</button></span>`
+    :`<span class="gs">${gd?(it.times>1?`готово, ${it.times} из ${it.times}`:'готово'):gc?'сейчас':'впереди'}</span>`;
+   return `<div class="grp${gc?' now':''}"><div class="gh"><span class="gt">${esc(it.title)}</span>${head}</div>${chartHTML(it,cur,pos)}${it.lines.map(l=>lineHTML(l,cur,pos)).join('')}</div>`;
+  }).join('');
+  return `<div class="blk${now?' now':''}${done===total?' ok':''}" id="b-${b.id}"><div class="bh"><h3>${esc(b.title)}</h3><span class="pr">${status}</span></div>${b.meta?`<p class="meta">${esc(b.meta)}</p>`:''}${items}</div>`;
+ }).join('');
+}
+
+function renderBar(c){
+ const cur=c.steps[S.pos],tot=c.steps.length;
+ if(!cur)$('where').innerHTML='<b>Изделие готово</b>Все шаги отмечены.';
+ else{const l=cur.l,g=cur.g;
+  $('where').innerHTML=`<b>${esc(cur.b.title)}${g&&g.times>1?` · ${gUnit(g)} ${cur.v+1} из ${g.times}`:''}</b>${esc(l.lbl)}${l.n>1?` · ${l.b.u} ${cur.k+1} из ${l.n}`:''}`}
+ $('go').disabled=!cur;$('back').disabled=S.pos<=0;
+ $('meter').style.width=`${S.pos/tot*100}%`;
+}
+
+function renderCalc(c){
+ if(document.activeElement?.tagName!=='INPUT')FIELDS.forEach(f=>$(f).value=S[f]);
+ const sk=Math.ceil(c.grams/100);
+ const rows=[
+  ['Набор у кисти',`${c.Nw} п.`,`резинка ${fmt(c.wristCm)} см в обхвате`],
+  ['У локтя',`${c.Ne} п.`,`${fmt(c.elbowCm)} см`],
+  ['Скос рукава',c.incN?`${c.incN} × ${c.per} п.`:'нет',c.incN?`первые ${c.A} кругов прямо, затем каждый ${c.every}-й круг прибавочный, последние ${c.B} прямо`:'рукав прямой'],
+  ['Рукав',`${c.Rr} кругов`,`${fmt(c.sleeveCm)} см`],
+  ['Шарф, ширина',`${c.St} п.`,`${c.reps} раппортов по 12 п., ${fmt(c.scarfWcm)} см`],
+  ['Шарф, длина',`${c.Sr} рядов`,`${c.V} раппортов по 4 ряда + 6 рядов перехода, ${fmt(c.scarfCm)} см`],
+  ['Пряжа, около',`${c.grams} г`,`около ${c.meters} м; ${sk} ${plural(sk,'моток','мотка','мотков')} по 100 г и 1 в запас из той же партии`]];
+ $('out').innerHTML='<tr><th>Параметр</th><th class="n">Значение</th><th>Пояснение</th></tr>'+rows.map(([a,b,d])=>`<tr><td>${a}</td><td class="n"><b>${b}</b></td><td>${d}</td></tr>`).join('');
+ const w=[];if(+S.elbow<+S.wrist)w.push('Обхват у локтя меньше обхвата кисти — проверить мерки.');if(c.per===4)w.push('Скос резкий: прибавки по 4 п. за круг у двух маркеров.');
+ $('warn').className=w.length?'note warn':'note';$('warn').textContent=w.join(' ')||'Резинка рассчитана на 5% меньше обхвата руки.';
+ $('dims').innerHTML=[['A','обхват кисти',S.wrist],['B','обхват у локтя',S.elbow],['C','длина рукава',S.slen],['D','длина шарфа',S.scarfLen],['E','ширина шарфа',S.scarfW]].map(([k,n,v])=>`<tr><td><b>${k}</b></td><td>${n}</td><td class="n">${fmt(+v)} см</td></tr>`).join('');
+ $('sum').textContent=`Пряжа около ${c.grams} г (${S.meters} м в 100 г). Спицы 2,75–3 мм и 4 мм. Набор ${c.Nw} п., шарф ${c.St} п. × ${c.Sr} рядов.`;
+}
+
+function renderCheck(){
+ $('chk').innerHTML='<tr><th>Ряд</th><th class="n">Накидов</th><th class="n">Убавлено</th><th class="n">Было → стало</th><th>Итог</th></tr>'+ROWS.map((x,i)=>{
+  let yo=0,dec=0,cons=0;x.codes.forEach(c=>{if(c==='yo')yo++;dec+=Math.max(0,TAKE[c]-1);cons+=TAKE[c]});
+  const ok=yo===dec&&cons===W&&x.codes.length===W;
+  return `<tr><td>${i+1}, ${x.rs?'лицевой':'изнаночный'}</td><td class="n">${yo}</td><td class="n">${dec}</td><td class="n">${cons} → ${x.codes.length}</td><td class="${ok?'':'warn'}">${ok?'сходится':'не сходится'}</td></tr>`}).join('');
+}
+
+// Урок, нужный этому листу, когда у приёма их несколько: накиды и платочная вязка в шарфе — поворотными рядами.
+// Значки схем этого листа для приёмов, у которых в общем файле значка нет.
+const PAGE_SYM={m1:'m1'};
+// Обозначения схем, которые не являются приёмами.
+const MARKS=[['x','Петли нет','Серая клетка: петли в этом ряду ещё нет (появится прибавкой) или уже нет (ушла в убавку).'],
+ ['marker','Маркер начала круга','Синяя черта по краю схемы скоса: справа от неё первые петли круга, слева последние.']];
+const LESSON={yo:'Поворотными рядами',garter:'Поворотными рядами'};
+function renderTech(){
+ const TT=window.TECH;
+ if(!TT||!Array.isArray(TT.list)){$('techsrc').textContent='Файл приёмов не загрузился.';return}
+ const src=TT.source&&/^https:\/\//.test(TT.source.url)?`<a href="${esc(TT.source.url)}" target="_blank" rel="noopener">${esc(TT.source.name)}</a>`:esc(TT.source?.name);
+ $('techsrc').innerHTML=`Для каждого приёма выбран один способ. Видеоуроки: ${src}, открываются в новой вкладке.`;
+ $('techlist').innerHTML=MARKS.map(([k,n,d])=>`<div class="tech"><svg class="sy" viewBox="0 0 44 44" aria-hidden="true">${k==='x'?'<rect x="2" y="2" width="40" height="40" fill="var(--fig)"/>':'<line x1="22" y1="2" x2="22" y2="42" stroke="var(--blue)" stroke-width="5"/>'}</svg><div><h3>${n}</h3><p>${d}</p></div></div>`).join('')+NEED.map(id=>TT.list.find(x=>x.id===id)).filter(Boolean).map(t=>{
+  const code=t.sym||PAGE_SYM[t.id];
+  const s=ICON[code]?`<svg class="sy" viewBox="0 0 44 44" aria-hidden="true">${sym(code,2,2,40,'var(--ink)')}</svg>`:'<span></span>';
+  let ll=(t.lessons||[]).filter(l=>/^https:\/\//.test(l.url));
+  const pick=LESSON[t.id]&&ll.filter(l=>l.label===LESSON[t.id]);if(pick&&pick.length)ll=pick;
+  const ls=ll.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
+  return `<div class="tech" id="t-${esc(t.id)}">${s}<div><h3>${esc(t.name)}</h3><p>${esc(t.how)}</p>${ls?`<p class="ls">${ls}</p>`:''}${t.status!=='ok'?'<p class="st">Урок подобран по каталогу, не сверен.</p>':''}</div></div>`}).join('');
+}
+
+function save(){try{localStorage.setItem('sleeve-scarf',JSON.stringify(S))}catch(e){}}
+function render(){const c=calc();S.pos=Math.min(Math.max(0,S.pos|0),c.steps.length);renderBlocks(c);renderBar(c);renderCalc(c);save()}
+
+// Текущая строка должна быть видна: над нижней панелью и не выше края экрана.
+function showCurrent(){
+ const el=document.querySelector('#blocks [aria-current="step"]');if(!el)return;
+ const r=el.getBoundingClientRect(),bar=document.querySelector('.bar').offsetHeight;
+ if(r.top<0||r.bottom>innerHeight-bar)el.scrollIntoView({block:'center'});
+}
+// focus: селектор элемента, который получает фокус после перерисовки (кнопка, которую нажали, или текущая строка)
+function setPos(p,focus){
+ S.pos=p;render();
+ const el=(focus&&document.querySelector('#blocks '+focus+':not([disabled])'))||document.querySelector('#blocks [aria-current="step"]');
+ if(el&&focus!==null)el.focus({preventScroll:true});
+ showCurrent();
+}
+function act(t){
+ const c=calc(),pos=S.pos,cur=c.steps[pos];
+ if(t.dataset.cnt){setPos(pos+(t.dataset.cnt==='+'?1:-1),`[data-cnt="${t.dataset.cnt}"][data-line="${t.dataset.line}"]`);return}
+ if(t.dataset.rep){const g=c.byG[t.dataset.g];if(!g||!cur||cur.g!==g)return;
+  setPos(Math.min(g.last,Math.max(g.first,pos+(t.dataset.rep==='+'?g.len:-g.len))),`[data-rep="${t.dataset.rep}"][data-g="${t.dataset.g}"]`);return}
+ const vOf=g=>cur&&cur.g===g?cur.v:pos>g.last?g.times-1:0;
+ const l=c.byId[t.dataset.line];if(!l)return;
+ // Ряд схемы только делает строку текущей; строка текста, если она уже текущая, отмечается выполненной.
+ const crow=t.dataset.crow!==undefined,sel=crow?`[data-crow][data-line="${l.uid}"]`:'[aria-current="step"]';
+ if(cur&&cur.l===l){setPos(crow?pos:pos+1,sel);return}
+ let p;
+ if(l.g){const base=l.g.first+vOf(l.g)*l.g.len+l.off;p=base+l.n-1<pos?base+l.n-1:base}
+ else p=l.last<pos?l.last:l.first;
+ setPos(p,sel);
+}
+$('blocks').addEventListener('click',e=>{const t=e.target.closest('[data-line],[data-rep],[data-crow]');if(t&&!t.disabled)act(t)});
+$('blocks').addEventListener('keydown',e=>{const t=e.target.closest('[data-crow]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(t)}});
+$('go').onclick=()=>setPos((S.pos|0)+1,null);$('back').onclick=()=>setPos((S.pos|0)-1,null);
+FIELDS.forEach(f=>$(f).addEventListener('change',()=>{const v=parseFloat(String($(f).value).replace(',','.'));if(!isNaN(v)&&v>0){S[f]=v;render()}}));
+
+// Прежние версии страницы: {pos:[p0,p1,p2]} — счётчик по разделам; {done:{...}} — отметки по рядам.
+// Порядок шагов прежних разделов совпадает с нынешним, кроме отделки (было 5 шагов, стало 3).
+function oldPos(src){
+ const c=calc(),Rr=c.Rr,V4=4*c.V;
+ let done=src.done&&typeof src.done==='object'?src.done:null;
+ if(!done&&Array.isArray(src.pos)){const p=src.pos.map(x=>Math.max(0,x|0)),o=n=>'1'.repeat(Math.max(0,n));
+  done={s1:o(Math.min(p[0],Rr+1)),t1:o(Math.min(p[1],3)),sc:o(Math.min(Math.max(0,p[1]-3),V4)),t2:o(Math.min(Math.max(0,p[1]-3-V4),3)),s2:o(Math.min(p[2],Rr)),fin:p[2]>Rr?'1':''}}
+ if(!done)return 0;
+ let pos=0;
+ for(const [id,len] of [['s1',Rr+1],['t1',3],['sc',V4],['t2',3],['s2',Rr]]){const b=typeof done[id]==='string'?done[id]:'';for(let i=0;i<len;i++){if(b[i]!=='1')return pos;pos++}}
+ const f=typeof done.fin==='string'?done.fin.match(/^1*/)[0].length:0;
+ return pos+[0,1,2,2,2,3][Math.min(5,f)];
+}
+window.claude?.hot?.snapshot?.(()=>S);
+const start=d=>{let saved=null;try{saved=JSON.parse(localStorage.getItem('sleeve-scarf')||'null')}catch(e){}
+ const src=d&&(d.pos!==undefined||d.done)?d:saved;
+ try{if(src&&typeof src==='object'){S={...DEF};FIELDS.forEach(f=>{if(+src[f]>0)S[f]=+src[f]});S.pos=typeof src.pos==='number'?src.pos:oldPos(src)}}catch(e){S={...DEF}}
+ FIELDS.forEach(f=>$(f).value=S[f]);
+ $('ribchart').innerHTML=ribGrid();renderCheck();renderTech();render();if(S.pos>0){showCurrent();addEventListener('load',showCurrent,{once:true})}};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
