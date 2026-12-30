@@ -73,6 +73,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .ln.cur .lnb{border-left-color:var(--blue)}
 .ln.cur .lnb:hover{background:none}
 .ln.cur .mk,.ln.cur .c{color:var(--blue)}
+.lnb .c small{display:block;font-size:.8em;font-weight:600}
 .ctr{display:flex;align-items:center;gap:6px;padding:6px 10px}
 .ctr button,.gc button{width:44px;padding:0;font-size:22px;line-height:1}
 .cv{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:6.5em;text-align:center}
@@ -386,7 +387,8 @@ function lineHTML(l,cur,pos){
  const done=!isCur&&(pos>(g||l).last||(!!g&&!!cur&&cur.g===g&&l.off<cur.l.off));
  const st=typeof l.st==='function'?(isCur?`${l.st(cur.v)} п.`:''):l.st?`${l.st} п.`:'';
  const mk=isCur?'▶':done?'✓':'';
- const right=isCur?'сейчас':done?'':l.n>1?`× ${l.n}`:'';
+ // В текущей строке раппорта — его номер: заголовок с счётчиком на телефоне уходит за край экрана.
+ const right=isCur?(g&&g.times>1?`сейчас<small>раппорт ${cur.v+1} из ${g.times}</small>`:'сейчас'):done?'':l.n>1?`× ${l.n}`:'';
  const state=isCur?'<span class="vh">текущая строка, </span>':done?'<span class="vh">выполнено, </span>':'';
  const ctr=isCur&&l.n>1?`<div class="ctr"><button type="button" data-cnt="-" data-line="${l.uid}" aria-label="На ${u} назад"${cur.k===0?' disabled':''}>−</button><span class="cv">${u} ${cur.k+1} из ${l.n}</span><button type="button" data-cnt="+" data-line="${l.uid}" aria-label="Отметить ${u}">+</button></div>`:'';
  return `<div class="ln${isCur?' cur':done?' ok':''}"><button type="button" class="lnb" data-line="${l.uid}"${isCur?' aria-current="step"':''}><span class="mk" aria-hidden="true">${mk}</span><span class="lb">${state}${esc(l.lbl)}</span><span class="c">${right}</span><span class="tx">${esc(l.t)}${st?` <b>${st}</b>`:''}${techLinks(l.tech)}</span></button>${ctr}</div>`;
