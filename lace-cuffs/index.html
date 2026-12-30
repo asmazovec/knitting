@@ -58,9 +58,16 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px;max-width:44ch}
 /* рабочая схема */
 .tb{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
 .ask{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
-.bar{display:flex;gap:2px;height:6px}
-.bar span{flex:1 1 0;min-width:4px;background:var(--rule)}
-.bar i{display:block;height:100%;background:var(--acc)}
+/* нижняя панель текущего шага: тот же состав и размеры, что на листе шарфа */
+.bar{position:sticky;bottom:0;z-index:5;background:var(--paper);border-top:2px solid var(--ink);padding:10px max(16px,4vw) max(10px,env(safe-area-inset-bottom,0px))}
+.bar .wrap{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.bar .where{flex:1 1 260px;font-size:15px;line-height:1.35}
+.bar .where b{display:block;font-size:16px}
+.bar .btns{flex:1 1 260px;flex-wrap:nowrap}
+.bar .btns button{flex:1 1 0;font-weight:600;border-color:var(--ink)}
+.bar .btns .pri{border-color:var(--acc)}
+.meter{height:4px;background:var(--rule);margin-top:8px;width:100%}
+.meter i{display:block;height:100%;background:var(--acc)}
 .notice{border-left:3px solid var(--warn);padding:8px 0 8px 12px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px}
 .notice p{flex:1 1 280px;max-width:80ch}
 .blocks{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
@@ -107,7 +114,6 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px;max-width:44ch}
 .rh b small{font-size:15px;font-weight:400;color:var(--mute)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
-.btns .pri{flex:1 1 200px;max-width:320px}
 
 /* размеры */
 .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 14px}
@@ -173,10 +179,9 @@ footer{margin-top:36px;border-top:1px solid var(--rule);padding-top:12px}
    </div>
    <div class="ask" id="rstbox"></div>
   </div>
-  <p id="status" aria-live="polite"></p>
-  <div class="bar" id="bar" aria-hidden="true"></div>
+  <p id="status"></p>
   <ol class="blocks" id="blocks"></ol>
-  <p class="note">Строки инструкции нажимаются. Нажатие на текущую строку отмечает её и переводит отметку на следующую; нажатие на любую другую строку или на ряд схемы ставит текущую позицию на неё. У каждого раппорта есть схема в клетках и строки текста; текущий круг выделен и там, и там. Кнопки «−» и «+» у счётчика переводят на один повтор: раппорт, круг или зубчик. Клавиши → и ←: шаг вперёд и назад. Отметки ведутся отдельно для каждой манжеты.</p>
+  <p class="note">Строки инструкции нажимаются. Нажатие на текущую строку отмечает её и переводит отметку на следующую; нажатие на любую другую строку или на ряд схемы ставит текущую позицию на неё. У каждого раппорта есть схема в клетках и строки текста; текущий круг выделен и там, и там. Кнопки «−» и «+» у счётчика переводят на один повтор: раппорт, круг или зубчик. Кнопки «Готово» и «Назад» на нижней панели и клавиши → и ← делают шаг вперёд и назад. Отметки ведутся отдельно для каждой манжеты.</p>
  </div>
 </section>
 
@@ -221,6 +226,17 @@ footer{margin-top:36px;border-top:1px solid var(--rule);padding-top:12px}
 </div>
 
 <div class="notice" id="notice" role="status" hidden><p id="ntext"></p><button type="button" id="nhide">Скрыть</button></div>
+
+<div class="bar" role="region" aria-label="Текущий шаг">
+ <div class="wrap">
+  <div class="where" id="where" aria-live="polite"></div>
+  <div class="btns">
+   <button type="button" id="back">← Назад</button>
+   <button type="button" class="pri" id="go">Готово ✓</button>
+  </div>
+  <div class="meter"><i id="meter"></i></div>
+ </div>
+</div>
 
 <script src="techniques.js"></script>
 <script>
@@ -328,14 +344,14 @@ function calc(){
   const t=m?[m[1],up(m[2]),m[3]]:['Провязать 1 лицевую.','Зубчик: набрать 2 петли, закрыть 5 петель.','Оставшиеся петли закрыть обычным способом.'];
   const rest=r?`после последнего зубчика ${r>1?'остаются':'остаётся'} ${r} ${pl(r,'петля','петли','петель')}`:'петли расходятся на зубчики без остатка';
   add('bo','Закрытие пико',n,z+2,{W:3,unit:'Зубчик',meta:`${z} ${pl(z,'зубчик','зубчика','зубчиков')}`,
-   pre:[{c:[K],t:t[0],go:'Петля провязана'}],
-   rows:[{c:['pic','bo','bo'],t:t[1],go:'Зубчик закрыт'}],
-   post:[{c:[],t:`${t[2]} Здесь ${rest}. Нить обрезать и протянуть через последнюю петлю.`,go:'Петли закрыты'}],
+   pre:[{c:[K],t:t[0]}],
+   rows:[{c:['pic','bo','bo'],t:t[1]}],
+   post:[{c:[],t:`${t[2]} Здесь ${rest}. Нить обрезать и протянуть через последнюю петлю.`}],
    d:(m?'':h+' ')+`Раппорт 3 п. края: зубчик и две закрытые петли. Счёт: 1 п. в начале и по 3 п. на зубчик; при ${n} п. выходит ${z} ${pl(z,'зубчик','зубчика','зубчиков')}.`,tech:['picot','cable']})};
 
  const n0=shape==='double'?Nr:N,div=[4,3].find(d=>N%d===0);
  const dist=n0>80?'Набирать на круговые спицы 60–80 см.':div?`На чулочных спицах: по ${N/div} п. на ${div} спицы; либо мэджик-луп на круговых спицах от 80 см.`:'Распределить на 3–4 чулочные спицы, не разрывая раппорты; либо мэджик-луп на круговых спицах от 80 см.';
- add('cast','Набор петель',n0,1,{act:`Набрать ${n0} п. ${how('co')} Замкнуть в круг, не перекрутив наборный край, поставить маркер начала круга. ${dist}`,go:'Набор выполнен'});
+ add('cast','Набор петель',n0,1,{act:`Набрать ${n0} п. ${how('co')} Замкнуть в круг, не перекрутив наборный край, поставить маркер начала круга. ${dist}`});
  if(shape==='double'){
   add('tedge','Край верхнего рюша: платочная вязка',Nr,3,{rows:GAR,tech:['garter']});
   let n=Nr;
@@ -347,7 +363,7 @@ function calc(){
  add('lace:'+(PATS[S.pat]?S.pat:'shale'),`Ажур «${p.name}»`,N,V*H,{W,rows:p.rows.map((c,i)=>({c,t:p.text[i]})),d:`Раппорт ${W} п. × ${H} кр.; за круг повторяется ${rz(N/W)}.`});
  if(shape==='straight'){
   if(edgeR)add('hem','Кайма: платочная вязка',N,edgeR,{rows:p.edge.map(e=>e==='p'?GAR[0]:GAR[1]),tech:['garter']});
-  if(p.bo)add('bo','Закрытие петель',N,1,{rows:[{c:['bo'],t:`${how('bo')} ${p.bo}`,go:'Петли закрыты'}],d:`Раппорт 1 п.; за круг повторяется ${rz(N)}.`});else picot();
+  if(p.bo)add('bo','Закрытие петель',N,1,{rows:[{c:['bo'],t:`${how('bo')} ${p.bo}`}],d:`Раппорт 1 п.; за круг повторяется ${rz(N)}.`});else picot();
  }else{
   let n=N;
   F.incs.forEach((f,i)=>{const was=n;n*=f;
@@ -423,7 +439,6 @@ function blockHTML(b,i,d,isCur){
  const unit=b.unit||(H>1?'Раппорт':'Круг'),u=unit.toLowerCase();
  const state=done?'готово':live?(ph===1&&Lb>1?(b.unit?`сейчас, ${u} ${r} из ${K}`:`сейчас, круг ${d-A+1} из ${Lb}`):'сейчас'):d?`начато, ${d} из ${L}`:'впереди';
  const meta=b.meta||(L>1?kr(L):'');
- let go=b.go||'Круг провязан';
  let o=`<li class="blk${done?' done':isCur?' cur':''}" id="b${i}"><div class="bh"><span class="bn">${String(i+1).padStart(2,'0')}</span><h3>${esc(b.title)}</h3><span class="bm">${b.n} п.${meta?' · '+meta:''}</span><span class="bs">${state}</span></div>`;
  if(b.act)o+=`<div class="ins">${rowBtn(i,0,done?'done':live?'now':'',0,b.act)}</div>`;
  else{
@@ -437,9 +452,7 @@ function blockHTML(b,i,d,isCur){
   const cap=[dir?`Читать ${dir}.`:'',H>1?'Все круги вяжутся по лицевой стороне.':'',
    H===1&&Lb>1?(b.unit?`Ряд схемы повторяется ${rz(Lb)} вдоль края.`:`Ряд схемы вяжется ${kr(Lb)} подряд.`):'','Обозначения: раздел «Приёмы».'].filter(Boolean).join(' ');
   o+=`<div class="pat"><figure><div class="chw">${chart(b,i,live&&ph===1?h:-1,A,Lb)}</div><figcaption>${cap}</figcaption></figure><div class="ins">${all.slice(0,A).map(line).join('')}${head}${all.slice(A).map((x,t)=>line(x,t+A)).join('')}</div></div>`;
-  go=(all[row]&&all[row].go)||b.go||(H>1?`Круг ${h+1} провязан`:'Круг провязан');
  }
- if(live)o+=`<div class="btns"><button type="button" class="pri" id="go">${go}</button><button type="button" id="back">Шаг назад</button></div>`;
  return o+'</li>';
 }
 
@@ -453,9 +466,24 @@ function renderScheme(c){
  if(cur<0)$('status').textContent=`Манжета закрыта: провязано ${c.tot} ${iz(c.tot,'круга','кругов')}.`;
  else{const b=c.blocks[cur],d=got(b,pr),q=posOf(b,d),u=(b.unit||'Круг').toLowerCase();
   $('status').textContent=`Сейчас: блок ${cur+1} из ${nb}, ${b.title}`+(q.ph===1&&q.Lb>1?(q.H>1&&q.K>1?`, раппорт ${q.r} из ${q.K}, круг ${q.h+1} из ${q.Hc}`:b.unit?`, ${u} ${q.r} из ${q.K}`:`, круг ${d-q.A+1} из ${q.Lb}`):'')+`. Провязано ${rounds(c,pr)} ${iz(c.tot,'круга','кругов')}.`}
- $('bar').innerHTML=c.blocks.map(b=>`<span style="flex-grow:${b.key==='bo'?1:b.len}"><i style="width:${got(b,pr)/b.len*100}%"></i></span>`).join('');
  $('blocks').innerHTML=c.blocks.map((b,i)=>blockHTML(b,i,got(b,pr),i===cur)).join('')+
-  (cur<0?`<li class="blk cur"><p>Манжета закрыта.${S.cuff?'':' Вторая манжета вяжется так же.'}</p><p>Заправка концов. ${esc(how('weave'))}</p><p>Влажная обработка. ${esc(how('block'))}</p><div class="btns"><button type="button" id="back">Шаг назад</button></div></li>`:'');
+  (cur<0?`<li class="blk cur" id="fin"><p>Манжета закрыта.${S.cuff?'':' Вторая манжета вяжется так же.'}</p><p>Заправка концов. ${esc(how('weave'))}</p><p>Влажная обработка. ${esc(how('block'))}</p></li>`:'');
+}
+
+// Высота панели меняется вместе с текстом, поэтому отступ прокрутки пересчитывается после каждой перерисовки.
+function pad(){document.documentElement.style.scrollPaddingBottom=document.querySelector('.bar').offsetHeight+12+'px'}
+// Нижняя панель: манжета, блок и повтор жирным, под ними строка текущего шага и счёт кругов; шкала — доля работы по выбранной манжете.
+const cut=s=>{s=String(s).replace(/\.$/,'');if(s.length<=30)return s;const t=s.slice(0,30);return t.slice(0,Math.max(18,t.lastIndexOf(' '))).replace(/[\s,;:(]+$/,'')+'…'};
+function renderBar(c){
+ const pr=PRG(S.cuff),cur=curIdx(c,pr),m=`Манжета ${S.cuff+1}`;
+ if(cur<0)$('where').innerHTML=`<b>${m} закрыта</b>Все шаги отмечены.`;
+ else{const b=c.blocks[cur],d=got(b,pr),q=posOf(b,d),x=b.act?{t:b.act}:[...(b.pre||[]),...b.rows,...(b.post||[])][q.row];
+  const rep=!b.act&&q.ph===1&&q.K>1&&(q.H>1||b.unit)?` · ${(b.unit||'Раппорт').toLowerCase()} ${q.r} из ${q.K}`:'';
+  const cnt=!b.act&&q.ph===1&&q.Lb>1&&!b.unit?` · круг ${q.H>1?q.h+1:q.r} из ${q.H>1?q.Hc:q.K}`:'';
+  $('where').innerHTML=`<b>${m} · ${esc(b.title)}${rep}</b>${esc(cut(x.t))}${cnt}`}
+ const part=key=>{const b=c.blocks.find(x=>x.key===key);return b?got(b,pr)/b.len:0};
+ $('go').disabled=cur<0;$('back').disabled=!units(c,pr);
+ $('meter').style.width=`${(rounds(c,pr)+part('cast')+part('bo'))/(c.tot+2)*100}%`;
 }
 
 function renderCalc(c){
@@ -509,8 +537,8 @@ function renderNotice(){
 
 function render(){
  const a=document.activeElement,id=a&&a.id,c=calc();
- renderParams(c);renderScheme(c);renderCalc(c);renderTech(c);renderCuff(c);renderNotice();
- if(id&&!a.isConnected){const el=$(id)||$({go:'back',rst:'rstn',rsty:'rst',rstn:'rst'}[id]);if(el&&!el.disabled)el.focus({preventScroll:true})}
+ renderParams(c);renderScheme(c);renderBar(c);pad();renderCalc(c);renderTech(c);renderCuff(c);renderNotice();
+ if(id&&!a.isConnected){const el=$(id)||$({rst:'rstn',rsty:'rst',rstn:'rst'}[id]);if(el&&!el.disabled)el.focus({preventScroll:true})}
  save();
 }
 
@@ -526,7 +554,7 @@ function change(fn,host){
 
 // После действия: текущая строка в видимой части экрана; фокус переходит на неё, если он был в схеме.
 function seek(center,focus){
- const cur=document.querySelector('#blocks [aria-current="step"]')||$('back'),a=document.activeElement;
+ const cur=document.querySelector('#blocks [aria-current="step"]')||$('fin'),a=document.activeElement;
  if(!cur)return;
  if(focus&&a&&(a===document.body||a.classList.contains('rw')))cur.focus({preventScroll:true});
  cur.scrollIntoView({block:center?'center':'nearest',behavior:'auto'});
@@ -614,6 +642,9 @@ function restore(src){
  if(old)[0,1].forEach(i=>{if(S.prog[i].bo>0)S.prog[i].bo=9999});
  [0,1].forEach(i=>{const o=PRG(i);Object.keys(o).forEach(key=>{const v=o[key]|0;if(v>0)o[key]=v;else delete o[key]})});
 }
+
+// Нижняя панель не должна закрывать текущую строку: её высота учитывается при прокрутке к строке.
+window.ResizeObserver&&new ResizeObserver(pad).observe(document.querySelector('.bar'));
 
 window.claude?.hot?.snapshot?.(()=>S);
 const start=d=>{
