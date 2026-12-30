@@ -277,6 +277,8 @@ const T=window.TECH;
 const TOK=!!(T&&Array.isArray(T.list)&&T.source&&typeof T.source.url==='string'&&T.list.every(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&typeof x.how==='string'));
 const TBY=TOK?Object.fromEntries(T.list.map(x=>[x.id,x])):{};
 const how=id=>TBY[id]?TBY[id].how:FALLBACK[id];
+// Название приёма в шаге то же, что в разделе приёмов.
+const tname=id=>TBY[id]?TBY[id].name:{k2tog:'2 вместе с наклоном вправо',k3tog:'3 вместе лицевой'}[id];
 
 const DEF={pat:'shale',rp:'shale',shape:'ruffle',full:4,rufLen:8,wrist:16,ease:1,len:9,rib:2,sg:26,rg:36,fit:'auto',cuff:0,prog:[{},{}]};
 let S={...DEF,prog:[{},{}]};
@@ -319,23 +321,23 @@ function calc(){
  const dist=n0>80?'Набирать на круговые спицы 60–80 см.':div?`На чулочных спицах: по ${N/div} п. на ${div} спицы; либо мэджик-луп на круговых спицах от 80 см.`:'Распределить на 3–4 чулочные спицы, не разрывая раппорты; либо мэджик-луп на круговых спицах от 80 см.';
  add('cast','Набор петель',n0,1,{act:`Набрать ${n0} п. ${how('co')} Замкнуть в круг, не перекрутив наборный край, поставить маркер начала круга. ${dist}`,go:'Набор выполнен'});
  if(shape==='double'){
-  add('tedge','Край верхнего рюша: платочная вязка',Nr,3,{rows:GAR});
+  add('tedge','Край верхнего рюша: платочная вязка',Nr,3,{rows:GAR,tech:['garter']});
   let n=Nr;
   for(let i=F.incs.length-1;i>=0;i--){const f=F.incs[i],was=n;
    ruf('truf'+i,'Верхний рюш'+(two?`, участок ${F.incs.length-i}`:''),n,segs[i]);n/=f;
-   add('tdec'+i,'Убавки',n,1,{act:`Убавочный круг: *${f} вместе лицевой* до конца круга. Было ${was} п., останется ${n} п.`+(was>80&&n<=80?' Перевести петли на чулочные спицы или вязать мэджик-лупом.':''),tech:[f===2?'k2tog':'k3tog']})}
+   add('tdec'+i,'Убавки',n,1,{act:`Убавочный круг: *${tname(f===2?'k2tog':'k3tog')}* до конца круга. Было ${was} п., останется ${n} п.`+(was>80&&n<=80?' Перевести петли на чулочные спицы или вязать мэджик-лупом.':''),tech:[f===2?'k2tog':'k3tog']})}
  }
  if(ribR)add('rib','Резинка 1×1',N,ribR,{W:2,rows:[{c:[K,P],t:'*1 лиц., 1 изн.* до конца круга.'}],tech:['rib']});
  add('lace:'+(PATS[S.pat]?S.pat:'shale'),`Ажур «${p.name}»`,N,V*H,{W,rows:p.rows.map((c,i)=>({c,t:p.text[i]})),d:`Раппорт ${W} п. × ${H} кр.; за круг повторяется ${rz(N/W)}.`});
  if(shape==='straight'){
-  if(edgeR)add('hem','Кайма: платочная вязка',N,edgeR,{rows:p.edge.map(e=>e==='p'?GAR[0]:GAR[1])});
+  if(edgeR)add('hem','Кайма: платочная вязка',N,edgeR,{rows:p.edge.map(e=>e==='p'?GAR[0]:GAR[1]),tech:['garter']});
   if(p.bo)add('bo','Закрытие петель',N,1,{act:`${how('bo')} ${p.bo}`,go:'Петли закрыты'});else picot();
  }else{
   let n=N;
   F.incs.forEach((f,i)=>{const was=n;n*=f;
    add('inc'+i,'Прибавки',n,1,{act:(f===2?`Прибавочный круг: *1 лиц., накид* до конца круга. Было ${was} п., станет ${n} п. В следующем круге накиды провязать за переднюю стенку, как обычные петли.`:`Прибавочный круг: из каждой петли вывязать три (1 лиц., накид, 1 лиц.). Было ${was} п., станет ${n} п.`)+(n>80&&was<=80?' Перейти на круговые спицы 60–80 см.':''),tech:[f===2?'yo':'inc3']});
    ruf('ruf'+i,(shape==='double'?'Нижний рюш':'Рюш')+(two?`, участок ${i+1}`:''),n,segs[i])});
-  add('edge','Край рюша: платочная вязка',n,3,{rows:GAR});
+  add('edge','Край рюша: платочная вязка',n,3,{rows:GAR,tech:['garter']});
   picot();
  }
  const all=blocks.reduce((a,b)=>a+b.len,0),tot=all-2,bodyR=ribR+V*H+edgeR;
@@ -442,6 +444,8 @@ function renderCalc(c){
   `Ажур подгоняется целыми раппортами: ${c.V} × ${c.H} кр.`+(rufs?` В рюше ${c.Nr} п.: один круг рюша по объёму равен ${c.mult} кругам манжеты.`:'')+' Расход пряжи оценён по площади полотна и не измерен на готовом изделии.';
 }
 
+// Манжеты вяжутся только по кругу: уроки для поворотных рядов на листе не показываются.
+const FLAT=/поворотными рядами/i;
 function techNeed(c){
  const s=new Set(['co','round','k','bo','weave','block']);
  c.blocks.forEach(b=>{(b.rows||[]).forEach(r=>r.c.forEach(x=>s.add(x)));(b.tech||[]).forEach(x=>s.add(x))});
@@ -454,7 +458,7 @@ function renderTech(c){
  const web=u=>/^https:\/\//.test(u);
  $('techsrc').textContent=`Показаны приёмы, которые нужны при выбранных узоре и форме. Для каждого выбран один способ выполнения. Все видеоуроки взяты из видеотеки ${T.source.name||''}; ссылки открываются в новой вкладке.`;
  $('techlink').innerHTML=web(T.source.url)?`<a href="${esc(T.source.url)}" target="_blank" rel="noopener">Видеотека ${esc(T.source.name||'')}</a>`:'';
- $('tech').innerHTML=list.map(t=>`<li><span>${t.sym&&ICON[t.sym]?`<svg width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="Значок в схеме">${sym(t.sym,4,4,32)}</svg>`:''}</span><div><h3>${esc(t.name)}</h3><p>${esc(t.how)}</p></div><div class="tl">${(Array.isArray(t.lessons)?t.lessons:[]).filter(l=>l&&web(l.url)).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label||'Урок')}</a>`).join('')}</div></li>`).join('');
+ $('tech').innerHTML=list.map(t=>`<li><span>${t.sym&&ICON[t.sym]?`<svg width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="Значок в схеме">${sym(t.sym,4,4,32)}</svg>`:''}</span><div><h3>${esc(t.name)}</h3><p>${esc(t.how)}</p></div><div class="tl">${(Array.isArray(t.lessons)?t.lessons:[]).filter(l=>l&&web(l.url)&&!FLAT.test(l.label||'')).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label||'Урок')}</a>`).join('')}</div></li>`).join('');
 }
 
 function renderCuff(c){
