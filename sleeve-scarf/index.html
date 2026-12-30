@@ -291,7 +291,7 @@ function adjText(from,to){
  const D=to-from;
  if(!D)return 'Все петли лицевые.';
  if(D<0){const d=-D,a=Math.floor(from/d)-2;if(a<0)return `Все петли лицевые, равномерно убавив ${d} п. провязыванием 2 вместе`;const rest=from-d*(a+2);return `*${a?a+' лиц., ':''}2 вместе* — ${times(d)}${rest?`, ${rest} лиц.`:''}: равномерно убавлено ${d} п.`}
- const a=Math.floor(from/D),rest=from-a*D;return `*${a} лиц., прибавка из протяжки* — ${times(D)}${rest?`, ${rest} лиц.`:''}: равномерно прибавлено ${D} п.`;
+ const a=Math.floor(from/D),rest=from-a*D;return `*${a} лиц., прибавка из протяжки скрещённая* — ${times(D)}${rest?`, ${rest} лиц.`:''}: равномерно прибавлено ${D} п.`;
 }
 
 function calc(){
@@ -334,7 +334,7 @@ function calc(){
  }else sl2.push(ln(`Круги ${range(1,Rr)}`,join+rib,Rr,Nw,['round','ribtw']));
  const fin=[ln('Закрытие',`Закрыть ${Nw} п. по рисунку резинки: скрещённую — скрещённой, изнаночную — изнаночной. Край должен свободно проходить через кисть.`,1,0,['borib']),
   ln('Концы нитей','Заправить концы по изнаночной стороне: в рукавах — вдоль столбиков резинки, в шарфе — по платочной кромке.',1,0,['weave']),
-  ln('Влажная обработка','Шарф расправить и приколоть, вытягивая зигзаг до размеров чертежа; рукава сушить плашмя, без растяжения и булавок.',1,0,['block'])];
+  ln('Влажная обработка','Замочить в чуть тёплой воде, отжать без выкручивания. Шарф расправить и приколоть, вытягивая зигзаг до размеров чертежа; рукава сушить плашмя, без растяжения и булавок.',1,0,['block'])];
  const blocks=[
   {id:'s1',title:'Рукав 1',unit:'кругов',u:'круг',meta:`По кругу от кисти к локтю, спицы 2,75–3 мм. ${Nw} → ${Ne} п.`,chart:'rib',items:sl1},
   {id:'t1',title:'Переход к шарфу',unit:'рядов',u:'ряд',meta:`Поворотными рядами, спицы 4 мм, платочная вязка. ${Ne} → ${St} п.`,items:t1},
@@ -445,6 +445,8 @@ function renderCheck(){
   return `<tr><td>${i+1}, ${x.rs?'лицевой':'изнаночный'}</td><td class="n">${yo}</td><td class="n">${dec}</td><td class="n">${cons} → ${x.codes.length}</td><td class="${ok?'':'warn'}">${ok?'сходится':'не сходится'}</td></tr>`}).join('');
 }
 
+// Урок, нужный этому листу, когда у приёма их несколько: накиды в шарфе — в поворотных рядах.
+const LESSON={yo:'Поворотными рядами'};
 function renderTech(){
  const TT=window.TECH;
  if(!TT||!Array.isArray(TT.list)){$('techsrc').textContent='Файл приёмов не загрузился.';return}
@@ -452,7 +454,9 @@ function renderTech(){
  $('techsrc').innerHTML=`Для каждого приёма выбран один способ. Видеоуроки: ${src}, открываются в новой вкладке.`;
  $('techlist').innerHTML=NEED.map(id=>TT.list.find(x=>x.id===id)).filter(Boolean).map(t=>{
   const s=ICON[t.sym]?`<svg class="sy" viewBox="0 0 44 44" aria-hidden="true">${sym(t.sym,2,2,40,'var(--ink)')}</svg>`:'<span></span>';
-  const ls=(t.lessons||[]).filter(l=>/^https:\/\//.test(l.url)).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
+  let ll=(t.lessons||[]).filter(l=>/^https:\/\//.test(l.url));
+  const pick=LESSON[t.id]&&ll.filter(l=>l.label===LESSON[t.id]);if(pick&&pick.length)ll=pick;
+  const ls=ll.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
   return `<div class="tech" id="t-${esc(t.id)}">${s}<div><h3>${esc(t.name)}</h3><p>${esc(t.how)}</p>${ls?`<p class="ls">${ls}</p>`:''}${t.status!=='ok'?'<p class="st">Урок подобран по каталогу, не сверен.</p>':''}</div></div>`}).join('');
 }
 
