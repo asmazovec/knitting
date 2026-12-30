@@ -82,7 +82,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px;max-width:44ch}
 .ch .frame{fill:none;stroke:var(--ink)}
 .ch text{font:13px var(--mono);fill:var(--mute)}
 .ch text.on{fill:var(--acc);font-weight:500}
-.ch .now{fill:none;stroke:var(--acc);stroke-width:2.5}
+.ch .now{fill:color-mix(in srgb,var(--acc) 16%,transparent);stroke:var(--acc);stroke-width:2.5}
 .ch .hit{fill:transparent;cursor:pointer}
 .ch .hit:hover{fill:var(--tint);fill-opacity:.55}
 .sy{stroke:var(--ink);stroke-linecap:round;fill:none}
@@ -95,7 +95,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px;max-width:44ch}
 .rw>b{flex:0 0 auto;font:500 14px/1.7 var(--mono);color:var(--mute)}
 .rw .tx{flex:1 1 0}
 .rw .ct{flex:0 0 auto;font:500 14px/1.7 var(--mono)}
-.rw em{flex:0 0 auto;font:500 13px/1.8 var(--mono);font-style:normal;text-transform:uppercase;letter-spacing:.05em;color:var(--acc)}
+.rw em{flex:0 0 auto;font:600 13px/1.8 var(--mono);font-style:normal;text-transform:uppercase;letter-spacing:.05em;background:var(--acc);color:var(--on);padding:0 8px}
 .rw.done{color:var(--mute)}
 .rw.now{background:var(--tint);border:2px solid var(--acc);border-left-width:6px;padding-block:8px;font-weight:500}
 .rw.now .mk,.rw.now>b{color:var(--acc)}
@@ -582,8 +582,16 @@ const start=d=>{
  let saved=null;try{saved=JSON.parse(localStorage.getItem('lace-cuffs')||'null')}catch(e){}
  try{restore(d&&d.pat?d:saved)}catch(e){S={...DEF,prog:[{},{}]}}
  FIELDS.forEach(f=>$(f).value=S[f]);render();
- // при загрузке текущая строка выводится в видимую часть экрана, если работа уже начата
- if(units(calc(),PRG(S.cuff))){seek(true,false);addEventListener('load',()=>seek(true,false),{once:true})}};
+ // При загрузке текущая строка выводится в видимую часть экрана, если работа уже начата.
+ // Шрифты и рисунок догружаются позже и сдвигают вёрстку, поэтому строка удерживается в центре,
+ // пока высота страницы меняется; первое касание, прокрутка или клавиша это отключают.
+ if(units(calc(),PRG(S.cuff))){
+  let hold=true;const again=()=>{if(hold)seek(true,false)};
+  const ro=window.ResizeObserver?new ResizeObserver(again):null;
+  const stop=()=>{hold=false;ro&&ro.disconnect()};
+  again();addEventListener('load',again,{once:true});document.fonts?.ready?.then(again);ro&&ro.observe(document.body);
+  ['pointerdown','wheel','touchstart','keydown'].forEach(t=>addEventListener(t,stop,{once:true,passive:true}));
+  setTimeout(stop,5000)}};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
