@@ -331,7 +331,7 @@ function calc(){
    pre:[{c:[K],t:t[0],go:'Петля провязана'}],
    rows:[{c:['pic','bo','bo'],t:t[1],go:'Зубчик закрыт'}],
    post:[{c:[],t:`${t[2]} Здесь ${rest}. Нить обрезать и протянуть через последнюю петлю.`,go:'Петли закрыты'}],
-   d:(m?'':h+' ')+`Раппорт 3 п. края: зубчик и две закрытые петли. Счёт: 1 п. в начале и по 3 п. на зубчик; при ${n} п. выходит ${z} ${pl(z,'зубчик','зубчика','зубчиков')}, ${rest}.`,tech:['picot','cable']})};
+   d:(m?'':h+' ')+`Раппорт 3 п. края: зубчик и две закрытые петли. Счёт: 1 п. в начале и по 3 п. на зубчик; при ${n} п. выходит ${z} ${pl(z,'зубчик','зубчика','зубчиков')}.`,tech:['picot','cable']})};
 
  const n0=shape==='double'?Nr:N,div=[4,3].find(d=>N%d===0);
  const dist=n0>80?'Набирать на круговые спицы 60–80 см.':div?`На чулочных спицах: по ${N/div} п. на ${div} спицы; либо мэджик-луп на круговых спицах от 80 см.`:'Распределить на 3–4 чулочные спицы, не разрывая раппорты; либо мэджик-луп на круговых спицах от 80 см.';
@@ -420,8 +420,8 @@ const sq=(a,i,label,off,ch)=>`<button type="button" class="sq" id="${a}-${i}" da
 // Блок на листе. У каждого раппорта один вид: схема в клетках, счётчик повторов с «−» и «+», строки текста.
 function blockHTML(b,i,d,isCur){
  const {A,H,L,Lb,K,r,h,Hc,ph,row}=posOf(b,d),done=d>=L,live=isCur&&!done;
- const unit=b.unit||(H>1?'Раппорт':'Круг'),u=unit.toLowerCase(),rep=K>1&&ph===1;
- const state=done?'готово':live?(rep?(H>1?`сейчас, круг ${d+1} из ${L}`:`сейчас, ${u} ${r} из ${K}`):'сейчас'):d?`начато, ${d} из ${L}`:'впереди';
+ const unit=b.unit||(H>1?'Раппорт':'Круг'),u=unit.toLowerCase();
+ const state=done?'готово':live?(ph===1&&Lb>1?(b.unit?`сейчас, ${u} ${r} из ${K}`:`сейчас, круг ${d-A+1} из ${Lb}`):'сейчас'):d?`начато, ${d} из ${L}`:'впереди';
  const meta=b.meta||(L>1?kr(L):'');
  let go=b.go||'Круг провязан';
  let o=`<li class="blk${done?' done':isCur?' cur':''}" id="b${i}"><div class="bh"><span class="bn">${String(i+1).padStart(2,'0')}</span><h3>${esc(b.title)}</h3><span class="bm">${b.n} п.${meta?' · '+meta:''}</span><span class="bs">${state}</span></div>`;
@@ -452,7 +452,7 @@ function renderScheme(c){
   :`<button type="button" class="lnk" id="undo"${undo&&undo.cuff===S.cuff?'':' disabled'}>Отменить последнее действие</button><button type="button" class="lnk" id="rst"${units(c,pr)?'':' disabled'}>Сбросить отметки ${name} манжеты</button>`;
  if(cur<0)$('status').textContent=`Манжета закрыта: провязано ${c.tot} ${iz(c.tot,'круга','кругов')}.`;
  else{const b=c.blocks[cur],d=got(b,pr),q=posOf(b,d),u=(b.unit||'Круг').toLowerCase();
-  $('status').textContent=`Сейчас: блок ${cur+1} из ${nb}, ${b.title}`+(q.K>1&&q.ph===1?(q.H>1?`, раппорт ${q.r} из ${q.K}, круг ${q.h+1} из ${q.Hc}`:`, ${u} ${q.r} из ${q.K}`):'')+`. Провязано ${rounds(c,pr)} ${iz(c.tot,'круга','кругов')}.`}
+  $('status').textContent=`Сейчас: блок ${cur+1} из ${nb}, ${b.title}`+(q.ph===1&&q.Lb>1?(q.H>1&&q.K>1?`, раппорт ${q.r} из ${q.K}, круг ${q.h+1} из ${q.Hc}`:b.unit?`, ${u} ${q.r} из ${q.K}`:`, круг ${d-q.A+1} из ${q.Lb}`):'')+`. Провязано ${rounds(c,pr)} ${iz(c.tot,'круга','кругов')}.`}
  $('bar').innerHTML=c.blocks.map(b=>`<span style="flex-grow:${b.key==='bo'?1:b.len}"><i style="width:${got(b,pr)/b.len*100}%"></i></span>`).join('');
  $('blocks').innerHTML=c.blocks.map((b,i)=>blockHTML(b,i,got(b,pr),i===cur)).join('')+
   (cur<0?`<li class="blk cur"><p>Манжета закрыта.${S.cuff?'':' Вторая манжета вяжется так же.'}</p><p>Заправка концов. ${esc(how('weave'))}</p><p>Влажная обработка. ${esc(how('block'))}</p><div class="btns"><button type="button" id="back">Шаг назад</button></div></li>`:'');
